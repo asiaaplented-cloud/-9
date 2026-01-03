@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+:root {
+    /* لوحة ألوان احترافية (كحلي) */
+    --primary-color: #192a56;   /* كحلي غامق */
+    --secondary-color: #273c75; /* كحلي متوسط */
+    --accent-color: #0097e6;    /* أزرق زاهي للتمييز */
+    --button-color: #40739e;    /* أزرق معدني */
+    --bg-color: #f5f6fa;        /* رمادي فاتح مريح */
+    --text-color: #2f3640;      /* رمادي غامق */
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    direction: rtl;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 0px rgba(25, 42, 86, 0.1);
+}
+
+/* تنسيق النموذج */
+.lecture-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #dcdde1;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 15px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+.btn-add {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--primary-color), var(--button-color));
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(25, 42, 86, 0.3);
+}
+
+/* تنسيق الجدول */
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 700px;
+}
+
+thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+th, td {
+    padding: 18px 15px;
+    text-align: center;
+    border-bottom: 1px solid #f1f2f6;
+}
+
+th {
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent; /* تجهيز الشريط الجانبي */
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa; /* لون خلفية مختلف للصفوف الزوجية للوضوح */
+}
+
+tbody tr:hover {
+    background-color: #ffffff;
+    transform: scale(1.01); /* تكبير بسيط للصف */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* ظل لإبراز الصف */
+    border-left-color: var(--accent-color); /* تلوين الشريط الجانبي */
+    z-index: 10;
+    position: relative;
+}
+
+/* تحسينات إضافية للأزرار داخل الجدول مستقبلاً */
+button {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* تنسيق صندوق الأيام (جديد) */
+.days-box {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border-top: 4px solid var(--accent-color);
+}
+
+.days-box h2 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.days-content {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* تنسيق كبسولات الأيام (UI Tips) */
+.days-content span {
+    background-color: #eef2f7;
+    padding: 10px 20px;
+    border-radius: 50px; /* حواف دائرية بالكامل */
+    color: var(--secondary-color);
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* حركة انسيابية */
+    cursor: default;
+}
+
+.days-content span:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-5px); /* ارتفاع للأعلى */
+    box-shadow: 0 8px 15px rgba(0, 151, 230, 0.3);
+}
+
+/* تنسيق زر GitHub */
+.btn-github {
+    display: inline-block;
+    background-color: #24292e; /* لون GitHub الرسمي */
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-github:hover {
+    background-color: #1b1f23;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
